@@ -1,8 +1,0 @@
-Package: com.huypham.videostartool
-Name: VideoStarTool
-Version: 5.22.0
-Architecture: iphoneos-arm
-Description: VideoStarTool - nhap QR hang loat, thu vien code, thay media
-Maintainer: huypham
-Author: huypham
-Section: Tweaks
