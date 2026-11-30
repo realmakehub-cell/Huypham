@@ -14,8 +14,11 @@ jobs:
         run: |
           export THEOS=$HOME/theos
           gmake clean && gmake
-          otool -L .theos/obj/ngduong.dylib
+          mkdir -p out
+          find .theos -name "huypham.dylib" -not -path "*/arm64/*" -exec cp {} out/ \;
+          ls -la out
+          otool -L out/huypham.dylib
       - uses: actions/upload-artifact@v4
         with:
           name: huypham-dylib
-          path: .theos/obj/huypham.dylib
+          path: out/huypham.dylib
