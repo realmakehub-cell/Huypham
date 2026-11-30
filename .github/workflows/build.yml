@@ -1,0 +1,21 @@
+name: Build dylib
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cai Theos
+        run: |
+          brew install ldid make
+          git clone --recursive https://github.com/theos/theos.git $HOME/theos
+          echo "THEOS=$HOME/theos" >> $GITHUB_ENV
+      - name: Build
+        run: |
+          export THEOS=$HOME/theos
+          gmake clean && gmake
+          otool -L .theos/obj/ngduong.dylib
+      - uses: actions/upload-artifact@v4
+        with:
+          name: huypham-dylib
+          path: .theos/obj/huypham.dylib
