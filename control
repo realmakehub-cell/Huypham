@@ -1,8 +1,0 @@
-Package: com.ngduong.videostartool
-Name: VideoStarTool
-Version: 5.22.0
-Architecture: iphoneos-arm
-Description: VideoStarTool - nhap QR hang loat, thu vien code, thay media
-Maintainer: ngduong
-Author: ngduong
-Section: Tweaks
