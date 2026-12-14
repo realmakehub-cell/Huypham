@@ -13,7 +13,7 @@ include $(THEOS)/makefiles/common.mk
 LIBRARY_NAME = huypham
 huypham_FILES = Tweak.m
 huypham_CFLAGS = -fobjc-arc -Wno-unguarded-availability-new -Wno-error=unguarded-availability-new -ferror-limit=0 -Wno-deprecated-declarations -Wno-unused-function -Wno-unused-variable -Wno-unused-but-set-variable
-huypham_FRAMEWORKS = CoreMotion AudioToolbox UIKit Foundation PhotosUI AVFoundation CoreImage QuartzCore CoreGraphics Security CoreText ImageIO
+huypham_FRAMEWORKS = CoreMotion AudioToolbox UIKit Foundation PhotosUI AVFoundation CoreImage QuartzCore CoreGraphics Security CoreText ImageIO CoreMedia
 # @rpath: các trình ký inject dylib rồi tự sửa đường dẫn; KHÔNG dùng /usr/lib hay /Library/MobileSubstrate
 huypham_INSTALL_PATH = @rpath
 huypham_LDFLAGS = -Wl,-install_name,@rpath/huypham.dylib
