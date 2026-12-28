@@ -5,6 +5,7 @@ jobs:
     runs-on: ubuntu-24.04
     env:
       THEOS: /home/runner/theos
+      GITHUB_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
       - name: Cai Theos
