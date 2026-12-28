@@ -1,4 +1,4 @@
-# Build dylib THUẦN (không link CydiaSubstrate) -> chạy được khi ký bằng ksign/esign/gbox/feather
+ Build dylib THUẦN (không link CydiaSubstrate) -> chạy được khi ký bằng ksign/esign/gbox/feather
 TARGET := iphone:clang:latest:13.0
 ARCHS = arm64
 INSTALL_TARGET_PROCESSES =
@@ -19,7 +19,3 @@ huypham_INSTALL_PATH = @rpath
 huypham_LDFLAGS = -Wl,-install_name,@rpath/huypham.dylib
 
 include $(THEOS_MAKE_PATH)/library.mk
-
-after-stage::
-	@echo "== kiểm tra phụ thuộc (không được có CydiaSubstrate/Substrate/libhooker) =="
-	@otool -L $(THEOS_STAGING_DIR)$(huypham_INSTALL_PATH)/huypham.dylib 2>/dev/null || true
