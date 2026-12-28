@@ -1,4 +1,4 @@
-name: "Build dylib - Huy Pham & Quoc Cuong"
+name: "Build dylib - Huy Pham"
 on: workflow_dispatch
 jobs:
   build:
