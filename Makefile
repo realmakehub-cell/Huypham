@@ -1,4 +1,4 @@
- Build dylib THUẦN (không link CydiaSubstrate) -> chạy được khi ký bằng ksign/esign/gbox/feather
+# Build dylib THUẦN (không link CydiaSubstrate) -> chạy được khi ký bằng ksign/esign/gbox/feather
 TARGET := iphone:clang:latest:13.0
 ARCHS = arm64
 INSTALL_TARGET_PROCESSES =
