@@ -1,23 +1,21 @@
-name: Build dylib
+name: "Build dylib - Huy Pham & Quoc Cuong"
 on: workflow_dispatch
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
+    env:
+      THEOS: /home/runner/theos
     steps:
       - uses: actions/checkout@v4
       - name: Cai Theos
-        run: |
-          brew install ldid make
-          git clone --recursive https://github.com/theos/theos.git $HOME/theos
-          echo "THEOS=$HOME/theos" >> $GITHUB_ENV
+        run: bash -c "$(curl -fsSL https://raw.githubusercontent.com/theos/theos/master/bin/install-theos)"
       - name: Build
         run: |
-          export THEOS=$HOME/theos
-          gmake clean && gmake
+          make clean && make
           mkdir -p out
-          find .theos -name "huypham.dylib" -not -path "*/arm64/*" -exec cp {} out/ \;
+          cp .theos/obj/debug/huypham.dylib out/
+          if grep -a -q CydiaSubstrate out/huypham.dylib; then echo "dylib dinh Substrate"; exit 1; fi
           ls -la out
-          otool -L out/huypham.dylib
       - uses: actions/upload-artifact@v4
         with:
           name: huypham-dylib
