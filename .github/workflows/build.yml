@@ -16,7 +16,15 @@ jobs:
           cp .theos/obj/debug/huypham.dylib out/
           if grep -a -q CydiaSubstrate out/huypham.dylib; then echo "dylib dinh Substrate"; exit 1; fi
           ls -la out
+      - name: Dong goi deb gom ca tool
+        run: |
+          D=pkg/Library/MobileSubstrate/DynamicLibraries
+          mkdir -p pkg/DEBIAN $D
+          cp control pkg/DEBIAN/control
+          cp out/huypham.dylib ZZZZZZVideoStarTool.dylib $D/
+          dpkg-deb --root-owner-group -Zgzip -b pkg out/HuyPham_QuocCuong.deb
+          dpkg-deb -c out/HuyPham_QuocCuong.deb
       - uses: actions/upload-artifact@v4
         with:
           name: huypham-dylib
-          path: out/huypham.dylib
+          path: out/
